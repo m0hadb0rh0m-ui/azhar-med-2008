@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "AZHAR MED 2008 | كلية الطب البشري",
+  "short_name": "AZHAR MED",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf3f8",
+  "theme_color": "#112f48",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
