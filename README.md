@@ -4,3 +4,6 @@ Independent student resource portal for human medicine, Al-Azhar University – 
 Cloudflare Pages: use the repository root as the output directory, no build command. Advanced mode `_worker.js` serves the API. Bind a private R2 bucket as `LIBRARY`. Configure Cloudflare Access for `/admin*` and `/api/admin/*` and set `ACCESS_TEAM_DOMAIN` (https://your-team.cloudflareaccess.com) and `ACCESS_AUD`. Use the same Access application audience for both paths. Restrict Access policy to authorized administrators. Public library downloads are intended only for materials permitted for sharing. No university endorsement is implied.
 
 GitHub Pages can serve the static UI but cannot execute the Worker or store uploads.
+
+## GitHub Pages (standalone, no Cloudflare)
+Use Settings > Pages > Deploy from a branch > main > /docs > Save. The docs directory contains only the public portal and a local JSON catalog; no admin or worker code is deployed. To publish authorized PDFs, add files under docs/resources with simple ASCII names, and append records to docs/library.json (id, title, course, type, url e.g. resources/lecture-01.pdf). Manage content through GitHub repository permissions. No server-side upload, private storage, or authentication is provided by GitHub Pages. Do not publish private student data or unauthorized material.
