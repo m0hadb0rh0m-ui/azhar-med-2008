@@ -11,10 +11,37 @@
   "theme_color": "#112f48",
   "icons": [
     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "description": "البوابة الأكاديمية لطلبة الطب البشري، دفعة 2008",
+  "shortcuts": [
+    {
+      "name": "مساقات الفصل الأول",
+      "url": "year-1-term-1.html"
+    },
+    {
+      "name": "البحث الأكاديمي",
+      "url": "search.html"
+    },
+    {
+      "name": "مساحتي الدراسية",
+      "url": "dashboard.html"
     }
   ]
 }

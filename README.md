@@ -10,3 +10,6 @@ Use Settings > Pages > Deploy from a branch > main > /docs > Save. The docs dire
 
 ## Course resource sections
 Every course has four deep-linkable sections. Add catalog entries to `docs/library.json` with `id`, `title`, `course`, `section`, `type`, and `url`. Section keys: `lectures`, `slides-books`, `exams`, `external`. URLs may be HTTPS links or local resources under docs/resources (PDF, PPTX, DOCX, MP4, MP3; ASCII filenames). Only share authorized material. Example: {"id":"physics-lecture-01","title":"Lecture 01","course":"physics","section":"lectures","type":"محاضرة","url":"resources/physics/lecture-01.pdf"}.
+
+## V11 — accessibility, security and offline features
+Native browser PDF iframe with open/download fallback; only catalog-listed relative PDFs. Optional Cache Storage copies: 20 MiB/file, five files, 60 MiB total per portal cache. PWA caches local pages/assets/catalog, not arbitrary third-party content. Meta CSP cannot enforce server-only security headers such as HSTS or frame-ancestors. No WCAG certification or independent penetration test is claimed. External HTTPS resources are not automatically vetted. All published materials are public.
