@@ -8,8 +8,8 @@ const page=location.pathname.split('/').pop()||'index.html';
 const nav=document.querySelector('.site-head .nav');
 if(nav&&!nav.querySelector('a[href="search.html"]')){const first=nav.querySelector('.first-term');nav.insertBefore(aLink('search.html','البحث','search','utility-link'),first);nav.insertBefore(aLink('dashboard.html','مساحتي الدراسية','star','utility-link'),first)}
 const active=page==='index.html'?'index.html':page==='search.html'?'search.html':page==='dashboard.html'?'dashboard.html':page.startsWith('year-')||page.startsWith('course-')||page==='study.html'?'year-1-term-1.html':'';
-if(nav)for(const a of nav.querySelectorAll('a'))if(a.getAttribute('href')===active)a.setAttribute('aria-current','page');
-const bottom=el('nav',null,'bottom-nav');bottom.setAttribute('aria-label','التنقل السريع');for(const [href,name,k] of [['index.html','الرئيسية','home'],['year-1-term-1.html','المساقات','book'],['search.html','البحث','search'],['dashboard.html','مساحتي','star']]){const a=aLink(href,name,k);if(href===active)a.setAttribute('aria-current','page');bottom.append(a)}document.body.append(bottom);
+if(nav)for(const a of nav.querySelectorAll('a')){const h=a.getAttribute('href');if(h===page)a.setAttribute('aria-current','page');}
+const bottom=el('nav',null,'bottom-nav');bottom.setAttribute('aria-label','التنقل السريع');for(const [href,name,k] of [['index.html','الرئيسية','home'],['year-1-term-1.html','المساقات','book'],['search.html','البحث','search'],['dashboard.html','مساحتي','star']]){const a=aLink(href,name,k);if(href===active)a.setAttribute('aria-current','page');bottom.append(a)}document.body.append(bottom);document.body.classList.add('has-bottom-nav');
 if(!document.querySelector('link[rel="manifest"]')){const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m)}
 function readList(key){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a.filter(id=>catalog.some(c=>c.id===id)).slice(0,11):[]}catch{return []}}
 function saveList(key,list){try{localStorage.setItem(key,JSON.stringify(list));return true}catch{return false}}
@@ -24,5 +24,3 @@ const footer=document.querySelector('footer');if(footer){const status=el('div',n
 if('serviceWorker'in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})},{once:true})}
 })();
 
-/* V9 — bounded pointer-driven 3D, desktop only */
-(()=>{if(!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches)return;for(const tile of document.querySelectorAll('.tile')){let frame=0;tile.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(frame)cancelAnimationFrame(frame);const x=e.clientX,y=e.clientY;frame=requestAnimationFrame(()=>{const r=tile.getBoundingClientRect();const rx=Math.max(-5,Math.min(5,(.5-(y-r.top)/Math.max(r.height,1))*10));const ry=Math.max(-5,Math.min(5,((x-r.left)/Math.max(r.width,1)-.5)*10));tile.style.setProperty('--rx',rx.toFixed(2)+'deg');tile.style.setProperty('--ry',ry.toFixed(2)+'deg')})});tile.addEventListener('pointerleave',()=>{if(frame)cancelAnimationFrame(frame);tile.style.removeProperty('--rx');tile.style.removeProperty('--ry')})}})();
